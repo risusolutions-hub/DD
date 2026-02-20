@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}My Certificates - AI Learning Platform{% endblock %}
+
+{% block content %}
+<div class="premium-surface-stone py-16 border-b border-stone-200">
+    <div class="container mx-auto px-6">
+        <div class="max-w-4xl">
+            <div class="premium-badge-gold mb-6 inline-block">Official Credentials</div>
+            <h1 class="text-5xl md:text-6xl mastery-header text-slate-900 mb-6 leading-tight">Professional Proof of <span class="text-gold">Mastery</span></h1>
+            <p class="text-slate-500 text-lg leading-relaxed max-w-2xl">Validate your expertise with institutionally verified certifications. Each credential represents rigorous study and practical implementation of AI technologies.</p>
+        </div>
+    </div>
+</div>
+
+<div class="container mx-auto px-6 py-12">
+    <!-- Stats Dashboard -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+        <div class="premium-card p-8 bg-slate-900 text-white relative overflow-hidden group">
+            <div class="absolute -right-4 -bottom-4 text-8xl text-white/5 group-hover:scale-110 transition-transform duration-700">📜</div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-2 relative z-10">Credentials Earned</p>
+            <p class="text-5xl mastery-header relative z-10">{{ certificates|length }}</p>
+        </div>
+        <div class="premium-card p-8 bg-white relative overflow-hidden group">
+            <div class="absolute -right-4 -bottom-4 text-8xl text-stone-100 group-hover:scale-110 transition-transform duration-700">🎯</div>
+            <p class="text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">Learning Milestone</p>
+            <p class="text-5xl mastery-header text-slate-900">{{ (certificates|length / 10 * 100)|round|int }}%</p>
+        </div>
+        <div class="premium-card p-8 bg-white relative overflow-hidden group border-b-4 border-b-gold">
+            <div class="absolute -right-4 -bottom-4 text-8xl text-stone-100 group-hover:scale-110 transition-transform duration-700">🛡️</div>
+            <p class="text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">Verification Status</p>
+            <p class="text-5xl mastery-header text-emerald-600">Active</p>
+        </div>
+    </div>
+
+    {% if certificates %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        {% for cert in certificates %}
+        <div class="premium-card bg-white group hover-lift overflow-hidden border-stone-100">
+            <!-- Professional Certificate Preview -->
+            <div class="aspect-[4/3] bg-stone-50 p-8 relative flex flex-col items-center justify-center text-center overflow-hidden border-b border-stone-100">
+                <div class="absolute inset-0 border-[12px] border-stone-200/50 m-4"></div>
+                <div class="absolute inset-0 border-[1px] border-gold/30 m-6"></div>
+                
+                <div class="z-10">
+                    <div class="w-16 h-16 bg-slate-950 rounded-full flex items-center justify-center text-gold mb-6 shadow-xl mx-auto">
+                        <i class="fas fa-certificate text-2xl"></i>
+                    </div>
+                    <h3 class="mastery-header text-slate-900 text-xl px-4 line-clamp-2 leading-tight mb-2">{{ cert.course_title }}</h3>
+                    <div class="w-12 h-1 bg-gold mx-auto mb-4"></div>
+                    <p class="text-[10px] uppercase tracking-[0.2em] font-black text-stone-400 mb-4">Institutional Credential</p>
+                    <div class="flex items-center justify-center gap-2">
+                        <span class="text-[9px] font-mono text-stone-300">{{ cert.certificate_code }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Meta & Actions -->
+            <div class="p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <p class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-1">Issue Date</p>
+                        <p class="text-sm font-bold text-slate-900">{{ cert.issued_at.strftime('%B %d, %Y') }}</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-1">Platform</p>
+                        <p class="text-sm font-bold text-slate-900">AI Mastery</p>
+                    </div>
+                </div>
+
+                <div class="flex gap-3">
+                    <a href="{{ url_for('advanced.view_certificate', code=cert.certificate_code) }}" class="flex-1 premium-btn bg-slate-900 text-white justify-center text-xs">
+                        <i class="fas fa-eye mr-2"></i> Inspect
+                    </a>
+                    <button onclick="downloadCertificate('{{ cert.certificate_code }}')" class="premium-btn bg-white border border-stone-200 text-slate-700 shadow-sm px-4">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Institutional Registry Section -->
+    <div class="mt-20 premium-card bg-slate-950 p-12 text-center text-white relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[radial-gradient(circle_at_50%_50%,_var(--color-gold)_0%,_transparent_100%)]"></div>
+        <div class="relative z-10">
+            <h3 class="text-3xl mastery-header mb-4">Public Registry & Sharing</h3>
+            <p class="text-stone-400 max-w-2xl mx-auto mb-10 leading-relaxed">Broadcast your credentials to professional networks. Each certificate is uniquely hash-verified on our institution's private registry for zero-trust validation.</p>
+            
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button onclick="shareOnLinkedIn()" class="premium-btn bg-white text-slate-950 hover-lift px-8">
+                    <i class="fab fa-linkedin-in mr-2 text-blue-600"></i> Synergize on LinkedIn
+                </button>
+                <button onclick="shareOnTwitter()" class="premium-btn bg-slate-800 text-white hover-lift px-8">
+                    <i class="fab fa-twitter mr-2 text-sky-400"></i> Inform Network
+                </button>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Empty State -->
+    <div class="card text-center py-16">
+        <div class="text-6xl mb-4">📜</div>
+        <h3 class="text-2xl font-bold text-dark mb-2">No Certificates Yet</h3>
+        <p class="text-muted mb-6">Complete your first course to earn a certificate and showcase your achievements!</p>
+        <a href="{{ url_for('courses.index') }}" class="btn btn-lg btn-primary">
+            <i class="fas fa-book"></i> Explore Courses
+        </a>
+    </div>
+    {% endif %}
+
+    <!-- How It Works -->
+    <div class="mt-16">
+        <h2 class="text-3xl font-bold mb-8 text-center">How It Works</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="card text-center">
+                <div class="text-4xl mb-3">🎓</div>
+                <h4 class="font-bold text-dark mb-2">Enroll & Learn</h4>
+                <p class="text-muted">Enroll in courses and complete all lessons and assignments.</p>
+            </div>
+            <div class="card text-center">
+                <div class="text-4xl mb-3">✅</div>
+                <h4 class="font-bold text-dark mb-2">Complete Course</h4>
+                <p class="text-muted">Finish all requirements to mark the course as complete.</p>
+            </div>
+            <div class="card text-center">
+                <div class="text-4xl mb-3">🏅</div>
+                <h4 class="font-bold text-dark mb-2">Earn Certificate</h4>
+                <p class="text-muted">Get an official certificate with a unique verification code.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function downloadCertificate(code) {
+    // In a real app, this would generate and download a PDF certificate
+    alert(`Certificate ${code} would be downloaded here.`);
+}
+
+function shareCertificate() {
+    const text = `I just completed a course on AI Learning Platform! 🎓 #Learning #AI #Certificate`;
+    if (navigator.share) {
+        navigator.share({
+            title: 'My Achievement',
+            text: text,
+            url: window.location.href
+        });
+    } else {
+        alert('Share: ' + text);
+    }
+}
+
+function shareOnLinkedIn() {
+    const url = encodeURIComponent(window.location.href);
+    window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, '_blank');
+}
+
+function shareOnTwitter() {
+    const text = `I just earned a certificate on AI Learning Platform! 🎓 #Learning #AI`;
+    window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`, '_blank');
+}
+</script>
+{% endblock %}

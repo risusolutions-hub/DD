@@ -1,0 +1,421 @@
+<!-- ================================================================
+   PREMIUM DESIGN SYSTEM - COMPONENT SHOWCASE TEMPLATE
+   ================================================================
+   This template demonstrates all major components and patterns
+   from the Premium Design System in action.
+   ================================================================ -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Premium Design System Component Showcase">
+    <title>Premium Design System - Component Showcase</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="static/css/premium.css">
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="static/css/grid-layouts.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fafaf9 0%, #f5f3f0 100%);
+        }
+        
+        .showcase-section {
+            margin: 5rem 0;
+            padding: 3rem 2rem;
+            border-bottom: 1px solid #e7e5e4;
+        }
+        
+        .showcase-section h2 {
+            font-size: 2.5rem;
+            font-family: 'Playfair Display', serif;
+            color: #0f172a;
+            margin-bottom: 2rem;
+            border-left: 4px solid #d4af37;
+            padding-left: 1rem;
+        }
+        
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================================================================
+     HERO SECTION
+     ================================================================ -->
+<section class="hero bg-gradient-dark py-5 text-center">
+    <div class="container-hero animate-fadeIn">
+        <h1 style="color: white; font-family: 'Playfair Display', serif; margin-bottom: 1rem;">
+            Premium Design System
+        </h1>
+        <p style="color: rgba(255,255,255,0.9); font-size: 1.25rem; max-width: 600px; margin: 0 auto 2rem;">
+            Complete component library showcasing elegant typography, refined spacing, smooth animations, and grid-based layouts.
+        </p>
+        <button class="btn btn-gold btn-lg">
+            <i class="fas fa-rocket"></i> Explore Components
+        </button>
+    </div>
+</section>
+
+<!-- ================================================================
+     BUTTONS SECTION
+     ================================================================ -->
+<section class="showcase-section">
+    <div class="container">
+        <h2>Button Components</h2>
+        
+        <div class="example-grid">
+            <div>
+                <h4 style="color: #0f172a; margin-bottom: 1rem;">Primary</h4>
+                <button class="btn btn-primary animate-slideInUp">
+                    <i class="fas fa-arrow-right"></i> Get Started
+                </button>
+            </div>
+            
+            <div>
+                <h4 style="color: #0f172a; margin-bottom: 1rem;">Gold Premium</h4>
+                <button class="btn btn-gold animate-slideInUp">
+                    <i class="fas fa-star"></i> Premium
+                </button>
+            </div>
+            
+            <div>
+                <h4 style="color: #0f172a; margin-bottom: 1rem;">Secondary</h4>
+                <button class="btn btn-secondary animate-slideInUp">
+                    <i class="fas fa-book"></i> Learn More
+                </button>
+            </div>
+            
+            <div>
+                <h4 style="color: #0f172a; margin-bottom: 1rem;">Outline</h4>
+                <button class="btn btn-outline animate-slideInUp">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+            
+            <div>
+                <h4 style="color: #0f172a; margin-bottom: 1rem;">Danger</h4>
+                <button class="btn btn-danger animate-slideInUp">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+        </div>
+        
+        <h4 style="color: #0f172a; margin: 2rem 0 1rem; margin-top: 3rem;">Button Sizes</h4>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-sm">Small</button>
+            <button class="btn btn-primary">Normal</button>
+            <button class="btn btn-primary btn-lg">Large</button>
+            <button class="btn btn-primary btn-full" style="max-width: 200px;">Full Width</button>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     CARDS SECTION
+     ================================================================ -->
+<section class="showcase-section">
+    <div class="container">
+        <h2>Card Components</h2>
+        
+        <div class="grid-3">
+            <div class="premium-card hover-lift-sm animate-fadeIn">
+                <div class="premium-card-header">
+                    <h3 class="premium-card-title">Card Title</h3>
+                    <i class="fas fa-star" style="color: #d4af37;"></i>
+                </div>
+                <p class="premium-card-subtitle">Subtitle text</p>
+                <p style="color: #78716c; line-height: 1.6;">
+                    Premium cards with hover lift effect, elegant borders, and subtle gradients for maximum visual appeal.
+                </p>
+            </div>
+            
+            <div class="feature-item animate-fadeIn">
+                <div class="feature-item-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3 class="feature-item-title">AI-Powered</h3>
+                <p class="feature-item-description">Intelligent personalization adapts to your learning style</p>
+            </div>
+            
+            <div class="feature-item animate-fadeIn">
+                <div class="feature-item-icon">
+                    <i class="fas fa-zap"></i>
+                </div>
+                <h3 class="feature-item-title">Lightning Fast</h3>
+                <p class="feature-item-description">Optimized performance for seamless user experience</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     BADGES SECTION
+     ================================================================ -->
+<section class="showcase-section">
+    <div class="container">
+        <h2>Badges & Labels</h2>
+        
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <span class="premium-badge premium-badge-primary">Primary</span>
+            <span class="premium-badge premium-badge-gold">Featured</span>
+            <span class="premium-badge premium-badge-success">Active</span>
+            <span class="premium-badge premium-badge-warning">Pending</span>
+            <span class="premium-badge premium-badge-danger">Error</span>
+            <span class="premium-badge premium-badge-info">Info</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     FORMS SECTION
+     ================================================================ -->
+<section class="showcase-section">
+    <div class="container">
+        <h2>Form Elements</h2>
+        
+        <div style="max-width: 500px;">
+            <div class="premium-form-group">
+                <label class="premium-form-label">Full Name</label>
+                <input type="text" class="premium-input" placeholder="John Doe">
+            </div>
+            
+            <div class="premium-form-group">
+                <label class="premium-form-label">Email Address</label>
+                <input type="email" class="premium-input" placeholder="john@example.com">
+                <div class="premium-form-note">We'll never share your email</div>
+            </div>
+            
+            <div class="premium-form-group">
+                <label class="premium-form-label">Message</label>
+                <textarea class="premium-textarea" placeholder="Your message..."></textarea>
+            </div>
+            
+            <button class="btn btn-gold btn-full">Submit</button>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     ALERTS SECTION
+     ================================================================ -->
+<section class="showcase-section">
+    <div class="container">
+        <h2>Alert Messages</h2>
+        
+        <div style="max-width: 600px; display: flex; flex-direction: column; gap: 1rem;">
+            <div class="premium-alert premium-alert-success animate-slideInUp">
+                <i class="fas fa-check-circle premium-alert-icon"></i>
+                <div class="premium-alert-content">
+                    <strong>Success!</strong> Your changes have been saved successfully.
+                </div>
+            </div>
+            
+            <div class="premium-alert premium-alert-warning animate-slideInUp">
+                <i class="fas fa-exclamation-triangle premium-alert-icon"></i>
+                <div class="premium-alert-content">
+                    <strong>Warning:</strong> Please review the highlighted fields before submitting.
+                </div>
+            </div>
+            
+            <div class="premium-alert premium-alert-danger animate-slideInUp">
+                <i class="fas fa-exclamation-circle premium-alert-icon"></i>
+                <div class="premium-alert-content">
+                    <strong>Error:</strong> An error occurred while processing your request.
+                </div>
+            </div>
+            
+            <div class="premium-alert premium-alert-info animate-slideInUp">
+                <i class="fas fa-info-circle premium-alert-icon"></i>
+                <div class="premium-alert-content">
+                    <strong>Info:</strong> New courses are now available in the Python category.
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     GRIDS SECTION
+     ================================================================ -->
+<section class="showcase-section">
+    <div class="container">
+        <h2>Grid Layouts</h2>
+        
+        <h4 style="color: #0f172a; margin: 2rem 0 1rem;">Feature Grid (Auto-fit)</h4>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <div class="feature-item-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3 class="feature-item-title">Expert Instructors</h3>
+                <p class="feature-item-description">Learn from industry professionals</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-item-icon"><i class="fas fa-certificate"></i></div>
+                <h3 class="feature-item-title">Certifications</h3>
+                <p class="feature-item-description">Earn recognized credentials</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-item-icon"><i class="fas fa-globe"></i></div>
+                <h3 class="feature-item-title">Global Community</h3>
+                <p class="feature-item-description">Connect with learners worldwide</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-item-icon"><i class="fas fa-chart-line"></i></div>
+                <h3 class="feature-item-title">Track Progress</h3>
+                <p class="feature-item-description">Monitor your learning journey</p>
+            </div>
+        </div>
+        
+        <h4 style="color: #0f172a; margin: 3rem 0 1rem;">Testimonial Grid</h4>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    "Exceptional learning experience with amazing instructors and practical projects."
+                </div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">JD</div>
+                    <div class="testimonial-meta">
+                        <div class="testimonial-name">John Doe</div>
+                        <div class="testimonial-role">Software Engineer</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-card">
+                <div class="testimonial-content">
+                    "Best investment in my career. The courses are well-structured and highly practical."
+                </div>
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">SA</div>
+                    <div class="testimonial-meta">
+                        <div class="testimonial-name">Sarah Anderson</div>
+                        <div class="testimonial-role">Data Scientist</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     STATS SECTION
+     ================================================================ -->
+<section class="showcase-section bg-gradient-dark" style="background: linear-gradient(135deg, #0f172a 0%, #1a1a2e 100%); color: white;">
+    <div class="container">
+        <h2 style="color: white; border-left-color: #d4af37;">Statistics Showcase</h2>
+        
+        <div class="stat-showcase">
+            <div class="stat-item">
+                <div class="stat-item-number">50K+</div>
+                <div class="stat-item-label">Active Learners</div>
+                <div class="stat-item-subtitle">Worldwide</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-item-number">500+</div>
+                <div class="stat-item-label">Expert Courses</div>
+                <div class="stat-item-subtitle">In-depth content</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-item-number">95%</div>
+                <div class="stat-item-label">Satisfaction Rate</div>
+                <div class="stat-item-subtitle">Student reviews</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-item-number">24/7</div>
+                <div class="stat-item-label">Support Available</div>
+                <div class="stat-item-subtitle">Live assistance</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     ANIMATIONS SECTION
+     ================================================================ -->
+<section class="showcase-section">
+    <div class="container">
+        <h2>Animations & Effects</h2>
+        
+        <div class="grid-3">
+            <div class="animate-fadeIn" style="background: white; padding: 2rem; border-radius: 1rem; text-align: center; border: 1px solid #e7e5e4;">
+                <i class="fas fa-check-circle" style="font-size: 3rem; color: #10b981; margin-bottom: 1rem; display: block;"></i>
+                <p style="color: #0f172a; font-weight: 600;">Fade In</p>
+            </div>
+            
+            <div class="animate-slideInUp" style="background: white; padding: 2rem; border-radius: 1rem; text-align: center; border: 1px solid #e7e5e4;">
+                <i class="fas fa-arrow-up" style="font-size: 3rem; color: #d4af37; margin-bottom: 1rem; display: block;"></i>
+                <p style="color: #0f172a; font-weight: 600;">Slide Up</p>
+            </div>
+            
+            <div class="animate-float" style="background: white; padding: 2rem; border-radius: 1rem; text-align: center; border: 1px solid #e7e5e4;">
+                <i class="fas fa-feather" style="font-size: 3rem; color: #06b6d4; margin-bottom: 1rem; display: block;"></i>
+                <p style="color: #0f172a; font-weight: 600;">Float</p>
+            </div>
+            
+            <div class="hover-lift-sm" style="background: white; padding: 2rem; border-radius: 1rem; text-align: center; border: 1px solid #e7e5e4; cursor: pointer;">
+                <i class="fas fa-hand-pointer" style="font-size: 3rem; color: #f59e0b; margin-bottom: 1rem; display: block;"></i>
+                <p style="color: #0f172a; font-weight: 600;">Hover Lift</p>
+            </div>
+            
+            <div class="hover-glow" style="background: white; padding: 2rem; border-radius: 1rem; text-align: center; border: 1px solid #e7e5e4; cursor: pointer;">
+                <i class="fas fa-lightbulb" style="font-size: 3rem; color: #d4af37; margin-bottom: 1rem; display: block;"></i>
+                <p style="color: #0f172a; font-weight: 600;">Hover Glow</p>
+            </div>
+            
+            <div class="hover-scale" style="background: white; padding: 2rem; border-radius: 1rem; text-align: center; border: 1px solid #e7e5e4; cursor: pointer;">
+                <i class="fas fa-expand" style="font-size: 3rem; color: #10b981; margin-bottom: 1rem; display: block;"></i>
+                <p style="color: #0f172a; font-weight: 600;">Hover Scale</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+     ================================================================ -->
+<footer style="background: linear-gradient(135deg, #0f172a 0%, #1a1a2e 100%); color: #cbd5e1; padding: 3rem 2rem; margin-top: 5rem;">
+    <div class="container">
+        <p style="text-align: center; margin-bottom: 1rem;">
+            &copy; 2026 AI Learning Platform. All rights reserved.
+        </p>
+        <div style="text-align: center; color: #94a3b8;">
+            <a href="#" style="color: #d4af37; text-decoration: none; margin: 0 1rem;">Privacy Policy</a>
+            <a href="#" style="color: #d4af37; text-decoration: none; margin: 0 1rem;">Terms of Service</a>
+            <a href="#" style="color: #d4af37; text-decoration: none; margin: 0 1rem;">Contact</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ lesson.title }} - AI Learning Platform{% endblock %}
+
+{% block content %}
+<div class="bg-slate-950 py-10">
+    <div class="container mx-auto px-6">
+        <div class="flex items-center justify-between mb-8">
+            <a href="{{ url_for('courses.view_course', course_id=course.id) }}" class="text-stone-400 hover:text-gold transition-colors flex items-center gap-2 text-sm font-bold uppercase tracking-widest">
+                <i class="fas fa-arrow-left"></i> Exit Masterclass
+            </a>
+            <div class="flex items-center gap-4">
+                <span class="text-stone-500 text-xs font-bold uppercase tracking-widest">Progress</span>
+                <div class="w-32 bg-slate-800 rounded-full h-1.5 overflow-hidden">
+                    <div class="bg-gold h-full" style="width: {{ enrollment.progress|int }}%"></div>
+                </div>
+                <span class="text-gold text-sm font-bold">{{ enrollment.progress|int }}%</span>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
+            <!-- Main Theater -->
+            <div class="lg:col-span-3">
+                <div class="focus-theater group relative">
+                    <!-- Video Container -->
+                    <div class="aspect-video bg-black flex items-center justify-center text-white relative overflow-hidden">
+                        {% if lesson.video_url %}
+                            <iframe width="100%" height="100%" src="{{ lesson.video_url }}" frameborder="0" allowfullscreen class="z-10"></iframe>
+                        {% else %}
+                            <div class="text-center z-10">
+                                <i class="fas fa-play-circle text-7xl mb-6 text-gold/20"></i>
+                                <p class="text-stone-400 font-bold uppercase tracking-tighter">Production in Progress</p>
+                            </div>
+                            <div class="absolute inset-0 opacity-20 bg-[url('https://images.unsplash.com/photo-1614741118887-7a4ee193a5fa?auto=format&fit=crop&q=80')] bg-cover"></div>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Lesson Content -->
+                <div class="mt-12 bg-white rounded-3xl p-10 shadow-2xl">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="premium-badge-gold">Module {{ lesson.order }}</span>
+                        <span class="text-stone-400">•</span>
+                        <span class="text-stone-500 text-sm font-medium">{{ course.title }}</span>
+                    </div>
+                    <h1 class="text-4xl mastery-header text-slate-900 mb-8">{{ lesson.title }}</h1>
+                    
+                    {% if lesson.content %}
+                        <div class="prose prose-stone max-w-none mb-10">
+                            <h2 class="text-sm font-bold text-slate-900 uppercase tracking-widest mb-6 border-b border-stone-100 pb-4">Lecture Transcripts & Resources</h2>
+                            <div class="text-slate-700 leading-relaxed text-lg space-y-6">
+                                {{ lesson.content }}
+                            </div>
+                        </div>
+                    {% endif %}
+                    
+                    <!-- Complete Button -->
+                    <div class="mt-12 p-8 bg-stone-50 rounded-3xl border border-stone-200 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900 mb-1">Concept Mastery</h3>
+                            <p class="text-stone-500 text-sm">Have you internalized these core principles?</p>
+                        </div>
+                        <button onclick="completeLesson({{ course.id }}, {{ lesson.id }})" 
+                            class="premium-btn bg-slate-900 text-white px-10 py-4 rounded-2xl hover-lift shadow-xl">
+                            <i class="fas fa-check-circle mr-3"></i> Verify Completion
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar Curriculum -->
+            <div class="hidden lg:block">
+                <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sticky top-10">
+                    <h3 class="text-sm font-bold text-stone-500 uppercase tracking-widest mb-6 px-2">Path to Mastery</h3>
+                    <div class="space-y-3 overflow-y-auto max-h-[calc(100vh-200px)] custom-scrollbar">
+                        {% for l in lessons %}
+                            <a href="{{ url_for('courses.view_lesson', course_id=course.id, lesson_id=l.id) }}"
+                                class="block p-4 rounded-2xl transition-all {% if l.id == lesson.id %}bg-gold text-slate-900 shadow-lg shadow-gold/20{% else %}hover:bg-slate-800 text-stone-400{% endif %}">
+                                <div class="flex items-center gap-4">
+                                    <div class="text-xs font-bold opacity-50">{{ loop.index }}</div>
+                                    <div class="flex-1">
+                                        <p class="text-xs font-bold uppercase tracking-wider mb-0.5 opacity-60">Lesson</p>
+                                        <p class="font-bold text-sm leading-tight line-clamp-2">{{ l.title }}</p>
+                                    </div>
+                                    {% if l.id == lesson.id %}
+                                        <i class="fas fa-play text-xs"></i>
+                                    {% endif %}
+                                </div>
+                            </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function completeLesson(courseId, lessonId) {
+    fetch(`/courses/${courseId}/lesson/${lessonId}/complete`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            Swal.fire({
+                title: 'Mastery Verified',
+                text: 'Your progress has been officially recorded.',
+                icon: 'success',
+                background: '#fafaf9',
+                confirmButtonColor: '#0f172a'
+            }).then(() => {
+                location.reload();
+            });
+        }
+    });
+}
+</script>
+{% endblock %}

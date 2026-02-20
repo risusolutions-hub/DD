@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}Certificate - AI Learning Platform{% endblock %}
+
+{% block content %}
+<div class="container mx-auto py-12">
+    <!-- Certificate Display -->
+    <div class="max-w-4xl mx-auto">
+        <!-- Certificate Card -->
+        <div class="mb-8 p-0 overflow-hidden" style="background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%); border: 3px solid #daa520;">
+            <!-- Certificate Border -->
+            <div class="p-12 bg-white relative">
+                <!-- Decorative Elements -->
+                <div class="absolute top-6 left-6 text-6xl opacity-10">📜</div>
+                <div class="absolute bottom-6 right-6 text-6xl opacity-10">📜</div>
+
+                <!-- Certificate Content -->
+                <div class="text-center py-12">
+                    <!-- Header -->
+                    <div class="text-4xl font-bold mb-2" style="color: #2563eb;">
+                        <i class="fas fa-certificate"></i> CERTIFICATE
+                    </div>
+                    <p class="text-lg text-gray-600 mb-8">of Completion</p>
+
+                    <!-- Divider -->
+                    <div class="h-1 w-24 mx-auto mb-8" style="background: linear-gradient(90deg, #2563eb, #7c3aed);"></div>
+
+                    <!-- Student Name -->
+                    <div class="mb-8">
+                        <p class="text-gray-600 text-sm mb-2">This certifies that</p>
+                        <h1 class="text-4xl font-bold text-gray-800" style="border-bottom: 3px solid #daa520; padding-bottom: 12px;">
+                            {{ user.full_name or user.username }}
+                        </h1>
+                    </div>
+
+                    <!-- Achievement Text -->
+                    <div class="mb-8 text-gray-700">
+                        <p class="mb-4">has successfully completed the course</p>
+                        <h2 class="text-3xl font-bold mb-6" style="color: #7c3aed;">
+                            {{ certificate.course_title }}
+                        </h2>
+                        <p class="text-gray-600">and demonstrated proficiency in the subject matter</p>
+                    </div>
+
+                    <!-- Date and Code -->
+                    <div class="grid grid-cols-2 gap-8 mb-8">
+                        <div class="text-center border-t border-gray-400 pt-4">
+                            <p class="text-gray-600 text-sm mb-2">Date of Completion</p>
+                            <p class="text-gray-800 font-bold">{{ certificate.issued_at.strftime('%B %d, %Y') }}</p>
+                        </div>
+                        <div class="text-center border-t border-gray-400 pt-4">
+                            <p class="text-gray-600 text-sm mb-2">Certificate Code</p>
+                            <p class="text-gray-800 font-mono font-bold">{{ certificate.certificate_code }}</p>
+                        </div>
+                    </div>
+
+                    <!-- Signature Area -->
+                    <div class="grid grid-cols-3 gap-8 mt-12">
+                        <div class="text-center border-t border-gray-400 pt-8">
+                            <p class="text-gray-600 text-sm">Instructor</p>
+                        </div>
+                        <div></div>
+                        <div class="text-center border-t border-gray-400 pt-8">
+                            <p class="text-gray-600 text-sm">Platform CEO</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-wrap gap-4 justify-center mb-12">
+            <button onclick="printCertificate()" class="btn btn-primary">
+                <i class="fas fa-print"></i> Print Certificate
+            </button>
+            <button onclick="downloadCertificate()" class="btn btn-secondary">
+                <i class="fas fa-download"></i> Download PDF
+            </button>
+            <button onclick="shareCertificate()" class="btn btn-outline">
+                <i class="fas fa-share-alt"></i> Share
+            </button>
+        </div>
+
+        <!-- Certificate Details -->
+        <div class="card mb-8">
+            <div class="card-header">
+                <i class="fas fa-info-circle"></i> Certificate Details
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                <div>
+                    <label class="block text-sm font-bold text-gray-600 mb-2">Course Title</label>
+                    <p class="text-lg font-semibold text-dark">{{ certificate.course_title }}</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-600 mb-2">Student Name</label>
+                    <p class="text-lg font-semibold text-dark">{{ user.full_name or user.username }}</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-600 mb-2">Issue Date</label>
+                    <p class="text-lg font-semibold text-dark">{{ certificate.issued_at.strftime('%B %d, %Y') }}</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-gray-600 mb-2">Certificate Code</label>
+                    <p class="text-lg font-mono font-semibold text-primary">{{ certificate.certificate_code }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verification Info -->
+        <div class="card bg-light border-l-4 border-solid border-success">
+            <div class="flex gap-4 items-start">
+                <div class="text-2xl">✅</div>
+                <div>
+                    <h4 class="font-bold text-dark mb-2">Certificate Verified</h4>
+                    <p class="text-muted text-sm mb-4">
+                        This certificate is issued by AI Learning Platform and verified using the unique certificate code.
+                        Anyone can verify this certificate by visiting our verification page.
+                    </p>
+                    <button onclick="copyCode()" class="text-sm text-primary font-bold">
+                        <i class="fas fa-copy"></i> Copy Certificate Code
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Certificates -->
+        <div class="text-center mt-12">
+            <a href="{{ url_for('advanced.my_certificates') }}" class="btn btn-outline">
+                <i class="fas fa-arrow-left"></i> Back to My Certificates
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+function printCertificate() {
+    window.print();
+}
+
+function downloadCertificate() {
+    // In a real app, this would generate a PDF
+    alert('PDF download would be generated here');
+}
+
+function shareCertificate() {
+    const url = window.location.href;
+    const title = '{{ certificate.course_title }}';
+    const text = `I just completed the "${title}" course and earned a certificate!`;
+    
+    if (navigator.share) {
+        navigator.share({
+            title: 'My Certificate',
+            text: text,
+            url: url
+        });
+    } else {
+        alert('Share: ' + text);
+    }
+}
+
+function copyCode() {
+    const code = '{{ certificate.certificate_code }}';
+    navigator.clipboard.writeText(code);
+    alert('Certificate code copied! ' + code);
+}
+
+// Print stylesheet
+window.addEventListener('beforeprint', function() {
+    // Hide buttons and non-essential elements during print
+    document.querySelectorAll('.btn, .card:not(:first-child)').forEach(el => {
+        el.style.display = 'none';
+    });
+});
+
+window.addEventListener('afterprint', function() {
+    // Show elements again
+    document.querySelectorAll('.btn, .card').forEach(el => {
+        el.style.display = '';
+    });
+});
+</script>
+
+<style media="print">
+    body {
+        background: white !important;
+    }
+    .btn, .card:not(:first-child) {
+        display: none !important;
+    }
+    .container {
+        max-width: 100% !important;
+    }
+</style>
+{% endblock %}

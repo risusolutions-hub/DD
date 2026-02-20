@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - AI Learning Platform{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-16">
+    <div class="mb-12 animate-slideInUp">
+        <p class="text-xs font-semibold tracking-widest text-stone-500 uppercase mb-2">Member Dashboard</p>
+        <h1 class="text-4xl lg:text-5xl font-display font-semibold text-slate-900 leading-tight">Welcome back, {{ user.username }}.</h1>
+        <p class="text-lg text-stone-600 mt-4 leading-relaxed max-w-2xl">Continue your mastery journey. You have made significant progress since your last session.</p>
+    </div>
+    
+    <!-- Premium Statistics Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div class="premium-stat-card p-6 border-l-4 border-l-slate-800">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-stone-500 text-xs font-semibold uppercase tracking-wider mb-1">Enrolled</p>
+                    <p class="text-3xl font-display text-slate-900">{{ total_courses }}</p>
+                </div>
+                <div class="w-12 h-12 bg-stone-100 rounded-lg flex items-center justify-center text-slate-800">
+                    <i class="fas fa-book-open"></i>
+                </div>
+            </div>
+            <div class="mt-4 text-xs text-stone-500">Active learning paths</div>
+        </div>
+        
+        <div class="premium-stat-card p-6 border-l-4 border-l-emerald-600">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-stone-500 text-xs font-semibold uppercase tracking-wider mb-1">Completed</p>
+                    <p class="text-3xl font-display text-slate-900">{{ completed_courses }}</p>
+                </div>
+                <div class="w-12 h-12 bg-stone-100 rounded-lg flex items-center justify-center text-emerald-600">
+                    <i class="fas fa-certificate"></i>
+                </div>
+            </div>
+            <div class="mt-4 text-xs text-stone-500">Verified achievements</div>
+        </div>
+        
+        <div class="premium-stat-card p-6 border-l-4 border-l-amber-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-stone-500 text-xs font-semibold uppercase tracking-wider mb-1">In Progress</p>
+                    <p class="text-3xl font-display text-slate-900">{{ in_progress }}</p>
+                </div>
+                <div class="w-12 h-12 bg-stone-100 rounded-lg flex items-center justify-center text-amber-600">
+                    <i class="fas fa-spinner"></i>
+                </div>
+            </div>
+            <div class="mt-4 text-xs text-stone-500">Skills being mastered</div>
+        </div>
+        
+        <div class="premium-stat-card p-6 border-l-4 border-l-slate-500">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-stone-500 text-xs font-semibold uppercase tracking-wider mb-1">Avg Score</p>
+                    <p class="text-3xl font-display text-slate-900">{{ avg_progress|int }}%</p>
+                </div>
+                <div class="w-12 h-12 bg-stone-100 rounded-lg flex items-center justify-center text-slate-500">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+            <div class="mt-4 text-xs text-stone-500">Knowledge retention rate</div>
+        </div>
+    </div>
+    
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Main Dashboard Column -->
+        <div class="lg:col-span-8 space-y-8">
+            <div class="premium-card bg-white p-8">
+                <div class="flex justify-between items-center mb-10 pb-6 border-b border-stone-100">
+                    <div>
+                        <h2 class="text-2xl font-display text-slate-900">Current Progress</h2>
+                        <p class="text-sm text-stone-500 mt-1">Pick up exactly where you left off.</p>
+                    </div>
+                    <a href="{{ url_for('profile.my_courses') }}" class="text-sm font-semibold text-slate-800 hover:text-slate-900 transition-colors">
+                        View curriculum <i class="fas fa-arrow-right ml-1 text-xs"></i>
+                    </a>
+                </div>
+                
+                {% if recent_courses %}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {% for course in recent_courses %}
+                            <div class="premium-feature-card group hover-lift border-stone-100">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-[10px] tracking-widest font-bold text-stone-400 uppercase">{{ course.level }}</span>
+                                    <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                                </div>
+                                <h3 class="text-lg font-display font-semibold text-slate-900 mb-2 group-hover:text-slate-700 transition-colors">{{ course.title }}</h3>
+                                <p class="text-sm text-stone-600 leading-relaxed mb-6">{{ course.description[:90] }}...</p>
+                                <a href="{{ url_for('courses.view_course', course_id=course.id) }}" class="btn btn-primary w-full py-2.5 text-xs">
+                                    Continue Learning
+                                </a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center py-12 bg-stone-50 rounded-xl border border-dashed border-stone-300">
+                        <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                            <i class="fas fa-search text-stone-400"></i>
+                        </div>
+                        <h3 class="text-lg font-display text-slate-900">No active enrollments</h3>
+                        <p class="text-stone-500 mt-2 mb-8 text-sm">Explore our specialized curriculum to begin your journey.</p>
+                        <a href="{{ url_for('courses.index') }}" class="btn btn-primary px-8 py-3">
+                            Explore Curriculum
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Achievement Spotlight -->
+            <div class="bg-slate-900 rounded-2xl p-8 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-amber-400/10 blur-3xl rounded-full -translate-y-1/2 translate-x-1/2"></div>
+                <div class="relative flex flex-col md:flex-row items-center gap-8">
+                    <div class="w-24 h-24 flex-shrink-0 bg-white/10 rounded-2xl border border-white/20 flex items-center justify-center">
+                        <i class="fas fa-medal text-4xl text-amber-400"></i>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h4 class="text-xl font-display font-semibold">Mastery Milestone</h4>
+                        <p class="text-stone-400 mt-2 text-sm leading-relaxed">You are 3 lessons away from earning your "Advanced AI Practitioner" certification. Maintain your 5-day learning streak.</p>
+                    </div>
+                    <a href="{{ url_for('advanced.leaderboard') }}" class="btn bg-white text-slate-900 hover:bg-stone-100 hover-lift text-xs px-6">
+                        View Leaderboard
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar Column -->
+        <div class="lg:col-span-4 space-y-8">
+            <div class="premium-card bg-white p-7">
+                <h2 class="text-xl font-display text-slate-900 mb-8 flex items-center gap-2">
+                    <i class="fas fa-sparkles text-amber-500 text-sm"></i>
+                    For Discovery
+                </h2>
+                
+                <div class="space-y-6">
+                    {% for course in popular_courses %}
+                        <div class="group cursor-pointer">
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-lg bg-stone-100 flex-shrink-0 flex items-center justify-center group-hover:bg-slate-900 transition-colors">
+                                    <i class="fas fa-graduation-cap text-stone-400 group-hover:text-amber-400 transition-colors text-sm"></i>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <h3 class="font-semibold text-slate-900 text-sm truncate group-hover:text-slate-700 transition-colors">{{ course.title }}</h3>
+                                    <div class="flex items-center gap-3 mt-1.5">
+                                        <div class="flex items-center text-[10px] text-stone-500 font-bold uppercase tracking-wider">
+                                            <i class="fas fa-users mr-1 text-stone-300"></i>
+                                            {{ course.total_students }}
+                                        </div>
+                                        <div class="flex items-center text-[10px] text-amber-600 font-bold uppercase tracking-wider">
+                                            <i class="fas fa-star mr-1"></i>
+                                            {{ course.rating }}
+                                        </div>
+                                    </div>
+                                    <a href="{{ url_for('courses.view_course', course_id=course.id) }}" class="inline-flex mt-3 text-[10px] font-bold text-slate-800 uppercase tracking-widest border-b border-stone-200 hover:border-slate-900 transition-all">
+                                        Details
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mt-10 pt-6 border-t border-stone-100">
+                    <p class="text-xs text-stone-400 leading-relaxed italic text-center">"Education is not the learning of facts, but the training of the mind to think." — Einstein</p>
+                </div>
+            </div>
+
+            <!-- Support Hook -->
+            <div class="premium-card p-7 bg-stone-50 border-stone-200">
+                <h3 class="text-sm font-semibold text-slate-900 mb-3">Professional Guidance</h3>
+                <p class="text-xs text-stone-600 leading-relaxed mb-6">Our AI concierge is available 24/7 to help you navigate complex concepts or career path planning.</p>
+                <a href="{{ url_for('chat.index') }}" class="btn btn-outline w-full py-2.5 text-xs flex items-center justify-center gap-2">
+                    <i class="fas fa-comments text-stone-400"></i>
+                    Start Consultation
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

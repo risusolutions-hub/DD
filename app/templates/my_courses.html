@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}My Courses - AI Learning Platform{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8">
+    <div class="mb-8">
+        <h1 class="text-4xl font-bold text-gray-800">My Courses</h1>
+        <p class="text-gray-600 mt-2">Track your learning progress</p>
+    </div>
+    
+    <!-- In Progress Courses -->
+    <div class="mb-12">
+        <h2 class="text-2xl font-bold text-gray-800 mb-6">In Progress</h2>
+        
+        {% if in_progress_enrollments %}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for enrollment in in_progress_enrollments %}
+                    <div class="bg-white rounded-lg shadow hover:shadow-xl transition duration-300">
+                        <div class="bg-gradient-to-r from-blue-600 to-indigo-600 h-40 flex items-center justify-center">
+                            <i class="fas fa-spinner text-5xl text-white opacity-70 animate-spin"></i>
+                        </div>
+                        
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">{{ enrollment.course.title }}</h3>
+                            
+                            <div class="mb-4">
+                                <div class="flex justify-between text-sm text-gray-600 mb-2">
+                                    <span>Progress</span>
+                                    <span>{{ enrollment.progress|int }}%</span>
+                                </div>
+                                <div class="bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-600 h-2 rounded-full" style="width: {{ enrollment.progress }}%;"></div>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-600 text-sm mb-4">Enrolled: {{ enrollment.enrolled_at.strftime('%b %d, %Y') }}</p>
+                            
+                            <a href="{{ url_for('courses.view_course', course_id=enrollment.course.id) }}" 
+                                class="block w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition text-center font-semibold">
+                                Continue Learning
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-8 text-center">
+                <i class="fas fa-inbox text-4xl text-blue-400 mb-4"></i>
+                <p class="text-gray-600 mb-4">You haven't started any courses yet</p>
+                <a href="{{ url_for('courses.index') }}" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">
+                    <i class="fas fa-search mr-2"></i>Explore Courses
+                </a>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Completed Courses -->
+    {% if completed_enrollments %}
+        <div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Completed</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for enrollment in completed_enrollments %}
+                    <div class="bg-white rounded-lg shadow hover:shadow-xl transition duration-300">
+                        <div class="bg-gradient-to-r from-green-600 to-emerald-600 h-40 flex items-center justify-center">
+                            <i class="fas fa-check-circle text-5xl text-white opacity-70"></i>
+                        </div>
+                        
+                        <div class="p-6">
+                            <h3 class="text-lg font-bold text-gray-800 mb-2">{{ enrollment.course.title }}</h3>
+                            
+                            <div class="mb-4">
+                                <div class="flex items-center text-sm text-green-600 font-semibold">
+                                    <i class="fas fa-certificate mr-2"></i>Completed
+                                </div>
+                            </div>
+                            
+                            {% if enrollment.completed_at %}
+                                <p class="text-gray-600 text-sm mb-4">Finished: {{ enrollment.completed_at.strftime('%b %d, %Y') }}</p>
+                            {% endif %}
+                            
+                            <a href="{{ url_for('courses.view_course', course_id=enrollment.course.id) }}" 
+                                class="block w-full bg-gray-300 text-gray-700 py-2 rounded hover:bg-gray-400 transition text-center font-semibold">
+                                View Course
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

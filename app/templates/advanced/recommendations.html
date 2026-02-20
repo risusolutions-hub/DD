@@ -1,0 +1,216 @@
+{% extends "base.html" %}
+
+{% block title %}Recommended Courses - AI Learning Platform{% endblock %}
+
+{% block content %}
+<div class="container mx-auto py-12">
+    <!-- Header -->
+    <div class="mb-12">
+        <div class="hero">
+            <div class="hero-content">
+                <h1 class="text-4xl font-bold mb-4">
+                    <i class="fas fa-sparkles text-4xl mr-3"></i>Recommended For You
+                </h1>
+                <p class="text-xl opacity-90">Personalized course recommendations based on your interests</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter Section -->
+    <div class="card mb-8">
+        <div class="card-header">
+            <i class="fas fa-filter"></i> Refine Results
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6">
+            <div>
+                <label class="block font-bold mb-2">Level</label>
+                <select id="levelFilter" class="w-full p-2 border rounded-lg">
+                    <option value="">All Levels</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                </select>
+            </div>
+            <div>
+                <label class="block font-bold mb-2">Category</label>
+                <select id="categoryFilter" class="w-full p-2 border rounded-lg">
+                    <option value="">All Categories</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Design">Design</option>
+                    <option value="Business">Business</option>
+                    <option value="Science">Science</option>
+                </select>
+            </div>
+            <div>
+                <label class="block font-bold mb-2">Rating</label>
+                <select id="ratingFilter" class="w-full p-2 border rounded-lg">
+                    <option value="0">All Ratings</option>
+                    <option value="4.5">4.5+ Stars</option>
+                    <option value="4">4+ Stars</option>
+                    <option value="3">3+ Stars</option>
+                </select>
+            </div>
+            <div>
+                <label class="block font-bold mb-2">&nbsp;</label>
+                <button onclick="applyFilters()" class="w-full btn btn-primary">
+                    <i class="fas fa-check"></i> Apply Filters
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recommendations Grid -->
+    <div id="recommendationsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {% if recommended %}
+            {% for course in recommended %}
+            <div class="course-card fade-in">
+                <!-- Course Badge -->
+                <div class="course-image">
+                    <div class="course-badge">
+                        <span class="badge badge-primary">
+                            {% if course.is_featured %}
+                                ⭐ Featured
+                            {% elif course.is_trending %}
+                                🔥 Trending
+                            {% else %}
+                                Recommended
+                            {% endif %}
+                        </span>
+                    </div>
+                    <div class="text-5xl">📚</div>
+                </div>
+
+                <div class="course-content">
+                    <h3 class="course-title">{{ course.title }}</h3>
+                    <p class="course-description">{{ course.description[:80] }}...</p>
+
+                    <!-- Course Meta -->
+                    <div class="course-meta">
+                        <span class="course-meta-item">
+                            <i class="fas fa-bar-chart"></i> {{ course.level }}
+                        </span>
+                        <span class="course-meta-item">
+                            <i class="fas fa-users"></i> {{ course.total_students }}
+                        </span>
+                    </div>
+
+                    <!-- Rating -->
+                    <div class="course-rating mb-3">
+                        {% for i in range(5) %}
+                            {% if i < course.rating|int %}
+                                <i class="fas fa-star"></i>
+                            {% elif i - 0.5 < course.rating %}
+                                <i class="fas fa-star-half-alt"></i>
+                            {% else %}
+                                <i class="far fa-star"></i>
+                            {% endif %}
+                        {% endfor %}
+                        <span>({{ course.rating }})</span>
+                    </div>
+
+                    <!-- Duration & Price -->
+                    <div class="text-sm text-muted mb-4">
+                        <p><i class="fas fa-clock"></i> {{ course.duration }} hours</p>
+                        <p class="font-bold text-primary">
+                            {% if course.price == 0 %}
+                                Free
+                            {% else %}
+                                ${{ course.price }}
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <div class="course-footer px-5 pb-5">
+                    <a href="{{ url_for('courses.view_course', course_id=course.id) }}" class="btn btn-primary w-full text-center">
+                        <i class="fas fa-eye"></i> View Course
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <!-- Empty State -->
+        <div class="col-span-full card text-center py-12">
+            <div class="text-4xl mb-4">🎓</div>
+            <h3 class="text-2xl font-bold mb-2">No Recommendations Yet</h3>
+            <p class="text-muted mb-6">Enroll in more courses to get personalized recommendations!</p>
+            <a href="{{ url_for('courses.index') }}" class="btn btn-primary">
+                <i class="fas fa-book"></i> Explore All Courses
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Why These Recommendations -->
+    {% if recommended %}
+    <div class="mt-16 card bg-light">
+        <div class="card-header">
+            <i class="fas fa-info-circle"></i> How We Recommend
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+            <div>
+                <h4 class="font-bold text-dark mb-2">📊 Interest-Based</h4>
+                <p class="text-sm text-muted">Recommended based on courses you've already taken and rated highly.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-dark mb-2">⭐ Popular & Rated</h4>
+                <p class="text-sm text-muted">We prioritize highly-rated courses that are popular with similar learners.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-dark mb-2">🚀 Trending Now</h4>
+                <p class="text-sm text-muted">Discover trending courses that align with your learning journey.</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Related Stats -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+        <div class="card">
+            <div class="stat-icon">🎯</div>
+            <div class="stat-number" id="totalRecommendations">{{ recommended|length }}</div>
+            <div class="stat-label">Courses Recommended</div>
+        </div>
+        <div class="card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-number">{{ recommended[-1].rating if recommended else 0 }}</div>
+            <div class="stat-label">Average Rating</div>
+        </div>
+        <div class="card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-number">{{ (recommended|map(attribute='total_students')|sum)|int }}</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+    </div>
+</div>
+
+<script>
+function applyFilters() {
+    const level = document.getElementById('levelFilter').value;
+    const category = document.getElementById('categoryFilter').value;
+    const minRating = document.getElementById('ratingFilter').value;
+
+    const params = new URLSearchParams();
+    if (level) params.append('level', level);
+    if (category) params.append('category', category);
+    if (minRating) params.append('min_rating', minRating);
+
+    window.location.href = '{{ url_for("advanced.recommendations") }}?' + params.toString();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Add animation to cards
+    const cards = document.querySelectorAll('.course-card');
+    cards.forEach((card, index) => {
+        card.style.animationDelay = (index * 0.1) + 's';
+    });
+});
+</script>
+
+<style>
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - AI Learning Platform{% endblock %}
+
+{% block content %}
+<div class="premium-surface-stone py-12 border-b border-stone-200">
+    <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center gap-8">
+            <div class="relative">
+                <div class="w-32 h-32 rounded-3xl bg-slate-900 flex items-center justify-center text-white shadow-2xl relative z-10">
+                    <i class="fas fa-user-tie text-5xl text-gold"></i>
+                </div>
+                <div class="absolute -bottom-2 -right-2 w-10 h-10 bg-gold rounded-xl flex items-center justify-center border-4 border-stone-50 z-20">
+                    <i class="fas fa-check text-slate-900 text-xs"></i>
+                </div>
+            </div>
+            <div>
+                <div class="premium-badge-gold mb-2">Verified Member</div>
+                <h1 class="text-4xl mastery-header text-slate-900 mb-1">{{ user.username }}</h1>
+                <p class="text-slate-500 font-medium flex items-center gap-2">
+                    <i class="fas fa-envelope text-xs"></i> {{ user.email }}
+                    <span class="mx-2 text-stone-300">|</span>
+                    <i class="fas fa-calendar-alt text-xs"></i> Joined {{ user.created_at.strftime('%B %Y') }}
+                </p>
+            </div>
+            <div class="ml-auto flex gap-4">
+                <a href="{{ url_for('profile.edit_profile') }}" class="premium-btn bg-white border border-stone-200 text-slate-700 hover-lift">
+                    <i class="fas fa-edit mr-2"></i> Edit Portfolio
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
+        <!-- Sidebar Navigation -->
+        <div>
+            <div class="bg-white rounded-3xl border border-stone-100 p-4 sticky top-24">
+                <nav class="space-y-2">
+                    <a href="{{ url_for('profile.view_profile') }}" class="flex items-center gap-4 px-6 py-4 rounded-2xl bg-slate-900 text-white shadow-lg shadow-slate-900/10 font-bold transition-all">
+                        <i class="fas fa-id-card text-gold"></i> Portfolio Overview
+                    </a>
+                    <a href="{{ url_for('profile.my_courses') }}" class="flex items-center gap-4 px-6 py-4 rounded-2xl text-slate-600 hover:bg-stone-50 hover:text-slate-900 font-semibold transition-all">
+                        <i class="fas fa-graduation-cap"></i> My Curriculums
+                    </a>
+                    <a href="{{ url_for('profile.settings') }}" class="flex items-center gap-4 px-6 py-4 rounded-2xl text-slate-600 hover:bg-stone-50 hover:text-slate-900 font-semibold transition-all">
+                        <i class="fas fa-shield-alt"></i> Security & Access
+                    </a>
+                </nav>
+                
+                <div class="mt-8 p-6 bg-gold/5 rounded-2xl border border-gold/10">
+                    <p class="text-xs font-bold text-gold uppercase tracking-widest mb-2">Next Milestone</p>
+                    <p class="text-slate-900 text-sm font-bold mb-3">AI Ethics Certification</p>
+                    <div class="w-full bg-stone-200 h-1 rounded-full overflow-hidden">
+                        <div class="bg-gold h-full" style="width: 45%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="lg:col-span-3">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="premium-card p-8 bg-white border-b-4 border-b-gold">
+                    <p class="text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">Courses Enrolled</p>
+                    <p class="text-4xl mastery-header text-slate-900">{{ enrollments|length }}</p>
+                </div>
+                <div class="premium-card p-8 bg-white border-b-4 border-b-emerald-500">
+                    <p class="text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">Certifications</p>
+                    <p class="text-4xl mastery-header text-slate-900">{{ enrollments|selectattr('completed', 'true')|list|length }}</p>
+                </div>
+                <div class="premium-card p-8 bg-white border-b-4 border-b-slate-900">
+                    <p class="text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">Mastery Points</p>
+                    <p class="text-4xl mastery-header text-slate-900">2,450</p>
+                </div>
+            </div>
+
+            <div class="premium-card p-10 bg-white">
+                <h2 class="text-2xl mastery-header text-slate-900 mb-8 flex items-center gap-3">
+                    <i class="fas fa-info-circle text-gold"></i> Professional Biography
+                </h2>
+                {% if user.bio %}
+                    <p class="text-slate-700 leading-relaxed text-lg">{{ user.bio }}</p>
+                {% else %}
+                    <div class="py-8 text-center border-2 border-dashed border-stone-100 rounded-3xl">
+                        <p class="text-stone-400 italic">No professional biography has been established yet.</p>
+                        <a href="{{ url_for('profile.edit_profile') }}" class="text-gold font-bold text-sm mt-4 inline-block hover:underline">Complete Profile Now</a>
+                    </div>
+                {% endif %}
+            </div>
+            
+            <div class="mt-12">
+                <h2 class="text-2xl mastery-header text-slate-900 mb-8 flex items-center gap-3">
+                    <i class="fas fa-history text-gold"></i> Recent Scholastic Activity
+                </h2>
+                <div class="space-y-4">
+                    {% for enrollment in enrollments[:3] %}
+                        <div class="flex items-center gap-6 p-6 rounded-3xl border border-stone-100 hover:border-gold/20 transition-colors">
+                            <div class="w-16 h-16 rounded-2xl bg-stone-50 flex items-center justify-center text-slate-900 border border-stone-100">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-slate-900">{{ enrollment.course.title }}</h4>
+                                <p class="text-stone-500 text-sm">Progress: {{ enrollment.progress|int }}%</p>
+                            </div>
+                            <div class="w-32 bg-stone-100 h-2 rounded-full overflow-hidden">
+                                <div class="bg-slate-900 h-full" style="width: {{ enrollment.progress }}%"></div>
+                            </div>
+                            <a href="{{ url_for('courses.view_course', course_id=enrollment.course.id) }}" class="text-slate-900 hover:text-gold">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

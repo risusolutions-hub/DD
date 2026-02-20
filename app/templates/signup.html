@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up - AI Learning Platform{% endblock %}
+
+{% block content %}
+<div class="min-h-[calc(100vh-80px)] bg-stone-50 flex items-center justify-center px-6 py-12">
+    <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 bg-white rounded-[3rem] shadow-2xl overflow-hidden border border-stone-100">
+        <!-- Form Side -->
+        <div class="p-10 md:p-20 flex flex-col justify-center order-2 lg:order-1">
+            <div class="mb-10 lg:hidden">
+                <div class="w-12 h-12 bg-slate-950 rounded-2xl flex items-center justify-center text-gold font-black mb-6">AI</div>
+            </div>
+            
+            <div class="mb-10">
+                <h1 class="text-3xl mastery-header text-slate-900 mb-2">Create Membership</h1>
+                <p class="text-stone-500">Join the next generation of AI leaders.</p>
+            </div>
+            
+            <form method="POST" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="username" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Username</label>
+                        <input type="text" id="username" name="username" required
+                            class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all">
+                    </div>
+                    <div>
+                        <label for="email" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Email Address</label>
+                        <input type="email" id="email" name="email" required
+                            class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all">
+                    </div>
+                </div>
+                
+                <div>
+                    <label for="password" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Access Password</label>
+                    <input type="password" id="password" name="password" required
+                        class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all">
+                </div>
+                
+                <div>
+                    <label for="confirm_password" class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Confirm Password</label>
+                    <input type="password" id="confirm_password" name="confirm_password" required
+                        class="w-full px-5 py-4 bg-stone-50 border border-stone-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-gold/30 transition-all">
+                </div>
+                
+                <div class="flex items-start">
+                    <input type="checkbox" id="terms" required class="mt-1 w-4 h-4 rounded border-stone-300 text-slate-900 focus:ring-gold">
+                    <label for="terms" class="ml-3 text-sm text-stone-500 leading-relaxed font-medium">
+                        I agree to the <a href="#" class="text-slate-900 font-bold border-b border-stone-200">Institutional Terms</a> and <a href="#" class="text-slate-900 font-bold border-b border-stone-200">Honor Code</a>.
+                    </label>
+                </div>
+                
+                <button type="submit" class="premium-btn w-full justify-center bg-gold text-slate-950 py-5 rounded-2xl font-bold hover-lift shadow-xl">
+                    Register for Admission <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </form>
+            
+            <div class="mt-10 text-center">
+                <p class="text-stone-500 font-medium">
+                    Already an alumnus? 
+                    <a href="{{ url_for('auth.login') }}" class="text-slate-900 font-bold hover:text-gold transition-colors">Sign in here</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Brand Side -->
+        <div class="hidden lg:flex flex-col justify-between p-16 bg-slate-950 text-white relative order-1 lg:order-2">
+            <div class="absolute inset-0 opacity-20 pointer-events-none">
+                <div class="absolute top-0 right-0 w-full h-full bg-[radial-gradient(circle_at_70%_20%,_#d4af37_0%,_transparent_50%)]"></div>
+            </div>
+            
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-12 justify-end">
+                    <span class="text-xl font-bold mastery-header tracking-tighter">MASTERY</span>
+                    <div class="w-10 h-10 bg-gold rounded-xl flex items-center justify-center text-slate-950 font-black">AI</div>
+                </div>
+                
+                <div class="text-right">
+                    <h2 class="text-5xl mastery-header leading-tight mb-6">Master the <span class="text-gold">future</span> today.</h2>
+                    <p class="text-stone-400 text-lg leading-relaxed ml-auto max-w-md">Join over 12,000 students learning from top Silicon Valley research scientists and AI engineers.</p>
+                </div>
+            </div>
+            
+            <div class="relative z-10 border-t border-slate-800 pt-8 mt-12">
+                <div class="bg-white/5 backdrop-blur-md rounded-3xl p-8 border border-white/10">
+                    <div class="flex items-center gap-4 mb-4">
+                        <i class="fas fa-quote-left text-gold text-2xl"></i>
+                        <div class="flex text-gold text-xs">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <p class="text-stone-300 italic mb-4">"The curriculum here is more advanced than my graduate studies. Absolute game changer for my career."</p>
+                    <div class="flex items-center gap-3">
+                        <img src="https://i.pravatar.cc/100?u=tech" class="w-10 h-10 rounded-full grayscale" alt="">
+                        <div>
+                            <p class="text-sm font-bold text-white">James Sterling</p>
+                            <p class="text-xs text-stone-500 font-medium uppercase tracking-widest">Lead Data Scientist</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - AI Learning Platform{% endblock %}
+
+{% block content %}
+<section class="relative overflow-hidden border-b border-stone-200/70 bg-gradient-to-br from-stone-50 via-stone-100 to-stone-50">
+    <div class="absolute inset-0 premium-brand-glow pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-28 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7 animate-slideInUp">
+                <p class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-stone-200 text-xs font-semibold tracking-widest text-stone-600 uppercase">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    Trusted by Professionals
+                </p>
+                <h1 class="mt-6 text-4xl md:text-5xl lg:text-6xl font-display font-semibold text-slate-900 leading-tight">
+                    Premium Learning for
+                    <span class="text-stone-600">Future-Ready Teams</span>
+                </h1>
+                <p class="mt-6 max-w-2xl text-lg text-stone-600 leading-relaxed">
+                    Build practical AI and engineering capability with structured programs, verified outcomes, and high-touch guidance designed for credibility and long-term growth.
+                </p>
+
+                <div class="mt-9 flex flex-wrap gap-4">
+                    {% if not current_user.is_authenticated %}
+                        <a href="{{ url_for('auth.signup') }}" class="btn btn-primary smooth-scale px-8 py-3.5 text-sm tracking-wide">
+                            <i class="fas fa-user-plus"></i>
+                            Start with Confidence
+                        </a>
+                    {% endif %}
+                    <a href="{{ url_for('courses.index') }}" class="btn btn-outline smooth-scale px-8 py-3.5 text-sm tracking-wide">
+                        <i class="fas fa-book-open"></i>
+                        View Curriculum
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 animate-slideInRight">
+                <div class="premium-card p-8 lg:p-10 premium-surface-ring">
+                    <p class="text-xs font-semibold tracking-widest text-stone-500 uppercase">Platform Authority</p>
+                    <div class="grid grid-cols-2 gap-5 mt-6">
+                        <div class="premium-stat-card">
+                            <h3 class="text-3xl font-display text-slate-900">10K+</h3>
+                            <p class="text-sm text-stone-500 mt-1">Active Learners</p>
+                        </div>
+                        <div class="premium-stat-card">
+                            <h3 class="text-3xl font-display text-slate-900">500+</h3>
+                            <p class="text-sm text-stone-500 mt-1">Specialized Courses</p>
+                        </div>
+                        <div class="premium-stat-card">
+                            <h3 class="text-3xl font-display text-slate-900">95%</h3>
+                            <p class="text-sm text-stone-500 mt-1">Completion Success</p>
+                        </div>
+                        <div class="premium-stat-card">
+                            <h3 class="text-3xl font-display text-slate-900">4.9</h3>
+                            <p class="text-sm text-stone-500 mt-1">Average Rating</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-stone-200 flex items-center justify-between">
+                        <span class="text-sm text-stone-600">Certification-backed learning paths</span>
+                        <i class="fas fa-shield-alt text-emerald-600"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        <div class="premium-trust-chip">
+            <i class="fas fa-user-graduate"></i>
+            <span>Instructor-led excellence</span>
+        </div>
+        <div class="premium-trust-chip">
+            <i class="fas fa-certificate"></i>
+            <span>Recognized certifications</span>
+        </div>
+        <div class="premium-trust-chip">
+            <i class="fas fa-headset"></i>
+            <span>Continuous expert support</span>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-6 lg:px-8 pb-20">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+        <div>
+            <p class="text-xs tracking-widest font-semibold text-stone-500 uppercase">Core Strengths</p>
+            <h2 class="mt-3 text-3xl lg:text-4xl font-display text-slate-900">Designed for Trust and Clarity</h2>
+        </div>
+        <a href="{{ url_for('courses.index') }}" class="text-sm font-semibold text-slate-700 hover:text-slate-900 transition-colors">Explore all offerings <i class="fas fa-arrow-right ml-1 text-xs"></i></a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+        <article class="premium-feature-card hover-lift">
+            <div class="premium-feature-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3>Expert Mentorship</h3>
+            <p>Learn from senior practitioners with structured pathways and measurable skill outcomes.</p>
+        </article>
+        <article class="premium-feature-card hover-lift">
+            <div class="premium-feature-icon"><i class="fas fa-layer-group"></i></div>
+            <h3>Structured Progression</h3>
+            <p>Follow curated tracks from foundations to advanced practice without unnecessary complexity.</p>
+        </article>
+        <article class="premium-feature-card hover-lift">
+            <div class="premium-feature-icon"><i class="fas fa-robot"></i></div>
+            <h3>AI-Powered Support</h3>
+            <p>Receive instant, contextual help from our assistant with intelligent recommendations.</p>
+        </article>
+        <article class="premium-feature-card hover-lift">
+            <div class="premium-feature-icon"><i class="fas fa-award"></i></div>
+            <h3>Industry Validation</h3>
+            <p>Demonstrate competency through certificates and practical portfolio-ready achievements.</p>
+        </article>
+    </div>
+</section>
+
+<section class="bg-slate-900 text-stone-200 py-20 border-y border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8">
+                <p class="text-xs tracking-widest font-semibold text-stone-400 uppercase">Brand Commitment</p>
+                <h2 class="mt-4 text-3xl lg:text-4xl font-display text-white">A premium standard for modern technical education.</h2>
+                <p class="mt-4 text-stone-300 max-w-3xl leading-relaxed">Every learning experience is designed around credibility, consistency, and practical impact—so teams can trust outcomes, not just content volume.</p>
+            </div>
+            <div class="lg:col-span-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="premium-metric-tile">
+                        <span>24/7</span>
+                        <p>Assistance</p>
+                    </div>
+                    <div class="premium-metric-tile">
+                        <span>90+</span>
+                        <p>Skill Paths</p>
+                    </div>
+                    <div class="premium-metric-tile">
+                        <span>Top 5%</span>
+                        <p>Mentor Network</p>
+                    </div>
+                    <div class="premium-metric-tile">
+                        <span>Enterprise</span>
+                        <p>Ready</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+    <div class="premium-cta-panel text-center">
+        <p class="text-xs tracking-widest font-semibold text-stone-500 uppercase">Begin</p>
+        <h2 class="mt-4 text-3xl lg:text-4xl font-display text-slate-900">Elevate your learning standards.</h2>
+        <p class="mt-4 text-stone-600 max-w-2xl mx-auto">Join a platform built for professionals who value quality, accountability, and enduring results.</p>
+        <div class="mt-8 flex flex-wrap gap-4 justify-center">
+            {% if not current_user.is_authenticated %}
+                <a href="{{ url_for('auth.signup') }}" class="btn btn-primary smooth-scale px-8 py-3.5">
+                    <i class="fas fa-user-plus"></i>
+                    Create Premium Account
+                </a>
+            {% else %}
+                <a href="{{ url_for('courses.index') }}" class="btn btn-primary smooth-scale px-8 py-3.5">
+                    <i class="fas fa-compass"></i>
+                    Continue Learning
+                </a>
+            {% endif %}
+            <a href="{{ url_for('courses.index') }}" class="btn btn-secondary smooth-scale px-8 py-3.5">
+                <i class="fas fa-book"></i>
+                Browse Courses
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
