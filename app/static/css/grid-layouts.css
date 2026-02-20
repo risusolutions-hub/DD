@@ -740,3 +740,6 @@ input:focus-visible {
         gap: 1rem;
     }
 }
+.mastery-header{
+    color:white;
+}

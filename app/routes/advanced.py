@@ -74,7 +74,7 @@ def recommendations():
     # Get categories from enrolled courses
     categories = db.session.query(Course.category).filter(Course.id.in_(enrolled_course_ids)).distinct().all()
     categories = [c[0] for c in categories if c[0]]
-    
+    0
     # Recommend courses from same categories that user hasn't enrolled in
     recommended = Course.query.filter(
         Course.category.in_(categories),

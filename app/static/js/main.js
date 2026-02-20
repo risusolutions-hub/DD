@@ -570,19 +570,7 @@ window.UIHelpers = {
     StorageManager
 };
 
-console.log('💎 Premium JavaScript Module Loaded - v2.0');
-            });
-        }
-        
-        // Auto-remove after 5 seconds
-        setTimeout(() => {
-            if (alert && alert.parentElement) {
-                alert.style.animation = 'slideInRight 0.3s ease-out reverse';
-                setTimeout(() => alert.remove(), 300);
-            }
-        }, 5000);
-    });
-}
+
 
 /**
  * Smooth Scroll for Anchor Links
